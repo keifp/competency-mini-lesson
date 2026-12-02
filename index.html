@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giving feedback learners can use</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--brand:#005A96;--brand2:#E2E11B;--bg:light-dark(#f3f6f9,#11161b);--card:light-dark(#fff,#1c231e);--ink:light-dark(#14212b,#e6eef4);--mute:light-dark(#4d5d6a,#a7b6c2);--line:light-dark(#cdd8e1,#2c3a45);--act:light-dark(#005A96,#6db7ea);--actink:light-dark(#fff,#0b1620);--ok:light-dark(#1d7a47,#74d9a0);--okbg:light-dark(#e2f3e8,#173022);--no:light-dark(#b3261e,#ff8f86);--nobg:light-dark(#fbe7e5,#38201e);--hi:light-dark(#fff3c4,#3d3512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+h1{font-size:clamp(26px,3.2vw,34px);line-height:1.2;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.15;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.mute{color:var(--mute)}.small{font-size:14px}
+.comp{display:inline-block;background:var(--card);border:1px solid var(--line);padding:6px 12px;font-size:14px;font-weight:600;margin-bottom:14px}
+.rail{display:flex;gap:8px;margin:18px 0 26px;flex-wrap:wrap}
+.rail button{flex:1 1 0;min-width:110px;min-height:56px;font:600 15px/1.2 inherit;text-align:left;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;border-top:5px solid var(--line)}
+.rail button[aria-current=step]{border-top-color:var(--brand2)}
+.rail button.done{border-top-color:var(--ok)}
+.rail button:disabled{opacity:.55;cursor:not-allowed}
+.rail small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(18px,3vw,30px)}
+.ex{border-left:4px solid var(--line);padding:10px 14px;margin:10px 0;background:var(--bg)}
+.ex.weak{border-color:var(--no)}.ex.strong{border-color:var(--ok)}
+.ex b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.parts div{border:1px solid var(--line);padding:12px}
+.parts strong{display:block;font-size:20px;color:var(--act)}
+.btn{font:700 16px/1 inherit;min-height:46px;padding:12px 18px;border:0;background:var(--act);color:var(--actink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.draft{border:1px solid var(--line);padding:14px;background:var(--bg);margin:10px 0}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:48px;text-align:left;font:inherit;color:inherit;width:100%}
+.opt[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.fb{padding:12px 14px;margin-top:10px;border-left:4px solid}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}.fb.no{border-color:var(--no);background:var(--nobg)}
+.meter{display:flex;gap:6px;margin:10px 0}
+.meter span{flex:1;height:10px;background:var(--line)}
+.meter span.on{background:var(--ok)}
+textarea{width:100%;min-height:120px;font:inherit;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:center;font-size:15px}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;font-weight:800}
+.dot.y{background:var(--ok);border-color:var(--ok);color:#fff}
+mark{background:var(--hi);color:inherit;padding:0 2px}
+.cert{border:2px solid var(--ok);padding:18px;background:var(--okbg)}
+aside.sme{position:sticky;top:12px}
+aside.sme details{background:var(--card);border:1px solid var(--line)}
+aside.sme summary{cursor:pointer;padding:14px 16px;font-weight:800;min-height:48px}
+aside.sme .in{padding:0 16px 16px}
+aside.sme ol{padding-left:20px;margin:6px 0 10px}
+aside.sme li{margin-bottom:8px;font-size:15px}
+.d2l{font-size:13px;border-top:1px solid var(--line);padding-top:10px;color:var(--mute)}
+footer{margin-top:32px;font-size:14px;color:var(--mute)}
+footer a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}aside.sme{position:static}.parts{grid-template-columns:minmax(0,1fr)}}
+.band-top{background:var(--brand);color:#fff;border-bottom:4px solid var(--brand2)}
+.band-top .bi{max-width:1200px;margin:0 auto;padding:12px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.band-top b{font-size:17px;letter-spacing:.01em}.band-top span{font-size:14px;opacity:.85}
+h1,h2,.parts strong{font-family:"Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+h1,h2{color:light-dark(var(--brand),#cfe4f4)}
+.band-top{border-bottom-color:var(--brand2)}
+.comp{border-left:6px solid var(--brand2)}
+</style>
+</head>
+<body>
+<div class="band-top"><div class="bi"><b>National Louis University</b><span>Learning experience design sample, prepared by Keith Pace</span></div></div>
+<div class="wrap">
+ <header>
+  <span class="comp">Competency 2.3: Gives actionable feedback on learner work</span>
+  <h1>Giving feedback learners can use</h1>
+  <p class="mute">Estimated time: 10 minutes. Practice is ungraded, so try as many times as you like. The mastery check opens after the practice items.</p>
+  <p class="small mute">Sample lesson by Keith Pace for NLU's Learning Experience Design team. It's one HTML page that can go straight into a D2L content topic. The course and student work are made up.</p>
+ </header>
+
+ <nav class="rail" aria-label="Lesson progress">
+  <button id="r1" aria-current="step">1. Learn<small>The three parts</small></button>
+  <button id="r2">2. Practice<small id="r2s">0 of 3 ready</small></button>
+  <button id="r3" disabled>3. Mastery check<small id="r3s">Opens after practice</small></button>
+ </nav>
+
+ <div class="grid">
+  <main>
+   <section class="card" id="s1" aria-labelledby="h1x">
+    <h2 id="h1x">Three parts of useful feedback</h2>
+    <p>Students in a competency-based program use your feedback to decide what to do next. It helps most when it shows them where they are, what the competency asks for, and one thing to do in the next draft.</p>
+    <div class="parts">
+     <div><strong>Name it</strong>Point to one specific thing in their work, quoted or located.</div>
+     <div><strong>Tie it</strong>Connect it to the competency or rubric criterion.</div>
+     <div><strong>Next step</strong>One concrete action they can take in the next draft.</div>
+    </div>
+    <div class="ex weak"><b>Before</b>"Good effort! Work on your analysis a bit more."</div>
+    <div class="ex strong"><b>After</b>"In paragraph 2 you list three survey results but don't say what they mean for your site. Criterion 3 asks you to interpret data. Next draft: after each result, add one sentence that starts 'For our team, this means…'"</div>
+    <p style="margin-top:16px"><button class="btn" id="go2">Start practice</button></p>
+   </section>
+
+   <section class="card" id="s2" hidden aria-labelledby="h2x">
+    <h2 id="h2x">Practice: which comment would you send?</h2>
+    <p class="mute small" id="pcount"></p>
+    <div class="meter" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div id="pbox"></div>
+   </section>
+
+   <section class="card" id="s3" hidden aria-labelledby="h3x">
+    <h2 id="h3x">Mastery check</h2>
+    <p>A student turned this in for a leadership course. Write the feedback you'd leave. The checklist below fills in as you type; it looks for the three parts, not exact wording.</p>
+    <div class="draft"><b class="small mute">Student draft (Criterion 2: Uses evidence to support a recommendation)</b><br>"Our onboarding takes too long and people are frustrated. I recommend we shorten it to two weeks because that would be better for everyone and new hires would be happier."</div>
+    <label for="mine" class="small" style="font-weight:600">Your feedback</label>
+    <textarea id="mine" placeholder="Name something specific in the draft, tie it to Criterion 2, then give one next step."></textarea>
+    <ul class="checks" id="checks" aria-live="polite"></ul>
+    <p><button class="btn" id="submit" disabled>Submit for mastery</button> <button class="btn ghost" id="model">See a model answer</button></p>
+    <div id="result" aria-live="polite"></div>
+   </section>
+  </main>
+
+  <aside class="sme" aria-labelledby="smeh">
+   <details open>
+    <summary id="smeh">How I'd build this with a faculty SME</summary>
+    <div class="in">
+     <ol>
+      <li><b>Start with the competency.</b> In one call the SME tells me what a student who's ready does differently. That turns into the three parts and the checklist.</li>
+      <li><b>Use their own comments.</b> I ask for about 10 anonymized comments they've written, and the practice options come from those so they sound like the program.</li>
+      <li><b>One review round.</b> I build it, they mark it up in a shared doc, I make the edits, they sign off.</li>
+      <li><b>Try it with two students</b> before release. If either misses the "next step" part, I rewrite that practice item.</li>
+     </ol>
+     <p class="d2l"><b>In D2L:</b> one HTML topic. The mastery check can feed a release condition so the next unit opens when the student is ready.</p>
+    </div>
+   </details>
+  </aside>
+ </div>
+
+ <footer>Keith Pace, D.M.E. | keithpace@me.com | <a href="https://keithpace.com">keithpace.com</a></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const items=[
+{work:'A learner\'s case analysis says: "The company should fix its culture problem." Criterion 1 asks for a root cause supported by the case.',
+ opts:[
+ ['Great insight! Culture is so important.',0,'Encouraging, but it names nothing in their work and gives no next step. The learner can\'t act on it.'],
+ ['Your claim about a "culture problem" needs support. Criterion 1 asks for a root cause from the case. Next draft: quote one event from pages 3–4 that shows the culture issue, then say why it causes the turnover.',1,'Ready. It names the line, ties it to Criterion 1 and gives one concrete next step.'],
+ ['This doesn\'t meet Criterion 1. Revise.',0,'It ties to the criterion, but names nothing specific and gives no next step.']]},
+{work:'A learner\'s lesson plan objective reads: "Students will learn about fractions." Criterion 2 asks for a measurable objective.',
+ opts:[
+ ['Make your objective measurable.',0,'Close: it hints at the criterion, but doesn\'t say which line or how. Add the specific and the step.'],
+ ['Nice plan overall, the activities look fun! Maybe tweak the objective.',0,'Kind, but vague. "Tweak" isn\'t a step the learner can take.'],
+ ['Your objective "learn about fractions" can\'t be observed, and Criterion 2 asks for something measurable. Next draft: start with a verb you could watch, e.g. "compare two fractions using a number line".',1,'Ready. Specific line, tied to the criterion, and a model they can adapt.']]},
+{work:'A learner\'s reflection is two paragraphs about what they enjoyed in the course. Criterion 4 asks them to connect learning to their workplace.',
+ opts:[
+ ['You clearly enjoyed the course, which comes through in both paragraphs. Criterion 4 asks how it changes your work. Next draft: add a paragraph naming one practice you\'ll try at work this month and what you\'ll watch for.',1,'Ready. It acknowledges what\'s there, ties it to Criterion 4 and gives a doable step.'],
+ ['Needs more workplace connection.',0,'Points to the criterion, but nothing specific and no step.'],
+ ['Thanks for sharing! I loved reading this.',0,'Warm, but it doesn\'t help them meet Criterion 4.']]}];
+let cur=0;const ready=new Array(items.length).fill(false);
+const step=n=>{['s1','s2','s3'].forEach((s,i)=>$('#'+s).hidden=i!==n-1);['r1','r2','r3'].forEach((r,i)=>{$('#'+r).setAttribute('aria-current',i===n-1?'step':'false')});$('#s'+n).scrollIntoView({behavior:'smooth',block:'start'});$('#s'+n+' h2').setAttribute('tabindex','-1');$('#s'+n+' h2').focus({preventScroll:true})};
+const meter=()=>{const n=ready.filter(Boolean).length;document.querySelectorAll('.meter span').forEach((s,i)=>s.classList.toggle('on',i<n));$('#r2s').textContent=n+' of 3 ready';$('#r1').classList.add('done');if(n===3){$('#r2').classList.add('done');$('#r3').disabled=false;$('#r3s').textContent='Open now'}};
+const drawP=()=>{const it=items[cur];$('#pcount').textContent='Item '+(cur+1)+' of '+items.length+'. Wrong picks are fine; read the feedback and try again.';
+ $('#pbox').innerHTML=`<div class="draft">${it.work}</div><div class="opts" role="group" aria-label="Choose a comment">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="false">${o[0]}</button>`).join('')}</div><div id="fb" aria-live="polite"></div><p style="margin-top:12px"><button class="btn" id="next" ${ready[cur]?'':'hidden'}>${cur<items.length-1?'Next item':'Go to mastery check'}</button></p>`;
+ $('#pbox .opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const o=it.opts[+b.dataset.i];document.querySelectorAll('.opt').forEach(x=>{x.setAttribute('aria-pressed',x===b);x.classList.remove('right','wrong')});b.classList.add(o[1]?'right':'wrong');$('#fb').innerHTML=`<div class="fb ${o[1]?'ok':'no'}"><b>${o[1]?'Ready.':'Not yet.'}</b> ${o[2].replace(/^Ready\. /,'')}</div>`;if(o[1]){ready[cur]=true;meter();$('#next').hidden=false}});
+ $('#next').addEventListener('click',()=>{if(cur<items.length-1){cur++;drawP()}else step(3)})};
+$('#go2').addEventListener('click',()=>{meter();drawP();step(2)});
+$('#r1').addEventListener('click',()=>step(1));$('#r2').addEventListener('click',()=>{meter();drawP();step(2)});$('#r3').addEventListener('click',()=>step(3));
+const crit=[
+ ['Names something specific in the draft',t=>/["“”']|two weeks|frustrat|happier|better for everyone|you (say|wrote|write|claim|recommend)|your (claim|recommendation|sentence)/i.test(t)],
+ ['Ties it to Criterion 2 or evidence',t=>/criterion|evidence|data|support|source|survey|number/i.test(t)],
+ ['Gives one concrete next step',t=>/next (draft|step|time)|\badd\b|\binclude\b|\breplace\b|\bcite\b|\bquote\b|\bfind\b|\btry\b|\brewrite\b/i.test(t)],
+ ['Long enough to be useful (25+ words)',t=>t.trim().split(/\s+/).filter(Boolean).length>=25]];
+const chk=()=>{const t=$('#mine').value;const r=crit.map(c=>c[1](t));$('#checks').innerHTML=crit.map((c,i)=>`<li><span class="dot ${r[i]?'y':''}" aria-hidden="true">${r[i]?'✓':''}</span><span>${c[0]}<span class="sr" style="position:absolute;left:-9999px">${r[i]?': met':': not yet'}</span></span></li>`).join('');$('#submit').disabled=!r.every(Boolean);return r};
+$('#mine').addEventListener('input',chk);chk();
+$('#submit').addEventListener('click',()=>{if(!chk().every(Boolean))return;$('#r3').classList.add('done');$('#result').innerHTML='<div class="cert" style="margin-top:14px"><h3>Competency 2.3 met</h3><p style="margin:0">Your feedback has all three parts. In the real course this would open Unit 3 and send your comment to your faculty mentor.</p></div>'});
+$('#model').addEventListener('click',()=>{$('#result').innerHTML='<div class="ex strong" style="margin-top:14px"><b>Model answer</b>You recommend <mark>"two weeks because that would be better for everyone"</mark>, but there\'s no evidence yet, and <mark>Criterion 2</mark> asks you to support the recommendation. <mark>Next draft: add one number</mark> (current onboarding length, an exit-survey result or time-to-productivity) and say how two weeks would change it.</div>'});
+}
+</script>
+</body>
+</html>
