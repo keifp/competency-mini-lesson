@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Launch – a learning experience design sample by Keith Pace</title>
+<meta name="description" content="The step after the SME build kit: reading the first term&#x27;s data on the two competency lessons and deciding what to revise.">
+<style>
+:root{--navy:#14325c;--teal:#0f7c80;--ink:#16191f;--mute:#555d6b;--bg:#f4f5f7;--panel:#fff;--line:#d9dde3;--bad:#9b2226;--badbg:#fbe9e9;--ok:#1d6b3a;--okbg:#e4f3ea;--warn:#8a5a00;--warnbg:#fff3d6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 "Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--teal)}
+header{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 22px}
+header .bar{height:4px;width:72px;background:#5fc7c9;margin:0 0 14px}
+header .kick{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#a9c4e4;margin:0 0 4px}
+header h1{margin:0 0 6px;font-size:clamp(24px,3.4vw,32px);line-height:1.2}
+header p{margin:0;max-width:72ch;color:#dbe5f2}
+header p a{color:#bfe9ea}
+main{max-width:1040px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:19px;margin:0 0 8px;color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{font:inherit;font-weight:600;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.progress{font-weight:600;color:var(--mute);margin:4px 0 12px}
+.progress b{color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.page{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:#fff}
+.page .crumb{font-size:13px;color:var(--mute)}
+.spot{all:unset;display:block;position:relative;border:2px dashed transparent;border-radius:8px;padding:6px 8px;margin:4px -8px;cursor:pointer}
+.spot:hover,.spot:focus-visible{border-color:#e0a800;background:#fffbe9}
+.spot.found{border-color:var(--bad);background:var(--badbg)}
+.spot.clean{border-color:var(--ok);background:var(--okbg)}
+.spot .num{display:none;position:absolute;top:-10px;right:-8px;background:var(--bad);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 7px}
+.spot.found .num{display:block}
+.spot.clean .num{display:block;background:var(--ok)}
+.item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15px}
+.item .ic{flex:0 0 28px;height:28px;border-radius:6px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--navy)}
+.item small{display:block;color:var(--mute)}
+.side h3{margin:0 0 6px;font-size:16px}
+.note{border-left:4px solid var(--teal);background:#eef7f7;padding:10px 12px;border-radius:6px;margin:0 0 10px}
+.note.good{border-left-color:var(--ok);background:var(--okbg)}
+.note .tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--teal);margin-bottom:2px}
+.empty{color:var(--mute);font-style:italic}
+.after h2{font-size:22px;margin:4px 0 8px;color:var(--navy)}
+.after h3{font-size:17px;margin:14px 0 6px;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#eef2f7;color:var(--navy)}
+.tablewrap{overflow-x:auto}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.pill.bad{background:var(--badbg);color:var(--bad)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid #8a93a1;border-radius:6px;background:#fff}
+.meter{height:12px;background:#e6e9ee;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.meter span{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.check input{margin-top:5px;width:18px;height:18px}
+.check small{display:block;color:var(--mute)}
+.btn{font:inherit;font-weight:700;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.result{margin-top:10px}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:10px 16px 30px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"></div>
+  <p class="kick">Competency lessons, part four</p>
+  <h1>After launch: what the data says</h1>
+  <p>The <a href="../sme-build-kit/">SME build kit</a> showed how the lessons get built. This is what happens after they go live: read the first term’s D2L data, decide what to revise, and bring it back to the faculty partner. About three minutes.</p>
+</header>
+<main>
+  <div class="card">
+    <div class="tabs" role="group" aria-label="View"><button id="t0" data-view="v0" aria-pressed="true">1. Find the signals</button><button id="t1" data-view="v1" aria-pressed="false">2. Revision calls</button><button id="t2" data-view="v2" aria-pressed="false">3. Note to the SME</button></div>
+    <p class="progress" id="progressLine" aria-live="polite">Problems found: <b id="count">0</b> of 6</p>
+    <section id="v0" class="grid">
+      <div class="page" aria-label="First-term data for Lessons 1 and 2"><div class="crumb">D2L › Competency 2.3 and 2.4 lessons › First-term data (fictional, 212 learners)</div><button class="spot" data-i="0"><span class="num">1</span><span class="item"><span class="ic">%</span><span>Lesson 1, practice item 2: 62% miss on first try<small>Other items: 18% and 22%</small></span></span></button><button class="spot" data-i="1"><span class="num">2</span><span class="item"><span class="ic">✓</span><span>Mastery check pass rate: 84% by second attempt</span></span></button><button class="spot" data-i="2"><span class="num">3</span><span class="item"><span class="ic">⏱</span><span>Lesson 2, Learn page: median time 1 min 40 s<small>Estimated reading time: 7 minutes</small></span></span></button><button class="spot" data-i="3"><span class="num">4</span><span class="item"><span class="ic">↻</span><span>Lesson 2 mastery check: 31% need three or more attempts</span></span></button><button class="spot" data-i="4"><span class="num">5</span><span class="item"><span class="ic">✓</span><span>Captions and transcript used by 38% of learners</span></span></button><button class="spot" data-i="5"><span class="num">6</span><span class="item"><span class="ic">💬</span><span>“I didn’t know what counted as actionable”<small>Appears in 19 learner comments</small></span></span></button><button class="spot" data-i="6"><span class="num">7</span><span class="item"><span class="ic">📱</span><span>Lesson 1 on phones: drag-and-drop item abandoned by 27%<small>Desktop: 4%</small></span></span></button><button class="spot" data-i="7"><span class="num">8</span><span class="item"><span class="ic">⬇</span><span>Lesson 2 completion 71% vs Lesson 1 at 93%</span></span></button></div>
+      <aside class="side" aria-live="polite">
+        <h3>What still needs work?</h3>
+        <p class="empty" id="hint">Tap anything that looks off. Some items are already fixed; the page will tell you which.</p>
+        <div id="notes"></div>
+      </aside>
+    </section>
+    <section id="v1" hidden><p>For each signal, choose: revise now, watch next term, or ask the SME first.</p><div class="tablewrap"><table><tr><th scope="col">Signal</th><th scope="col">Your call</th><th scope="col">Recommended</th></tr><tr><td>Practice item 2 missed by 62%</td><td><label class="sr" for="v1c0">Decision for row 1</label><select id="v1c0" data-ans="Ask the SME"><option value="">Choose…</option><option>Revise now</option><option>Watch next term</option><option>Ask the SME</option></select></td><td class="why" data-why="The fix depends on what the faculty partner meant the item to test.">—</td></tr><tr><td>Learn page skimmed</td><td><label class="sr" for="v1c1">Decision for row 2</label><select id="v1c1" data-ans="Revise now"><option value="">Choose…</option><option>Revise now</option><option>Watch next term</option><option>Ask the SME</option></select></td><td class="why" data-why="A design change we can make and measure next term.">—</td></tr><tr><td>Three or more mastery attempts</td><td><label class="sr" for="v1c2">Decision for row 3</label><select id="v1c2" data-ans="Revise now"><option value="">Choose…</option><option>Revise now</option><option>Watch next term</option><option>Ask the SME</option></select></td><td class="why" data-why="Add the missing practice item before the next cohort.">—</td></tr><tr><td>19 comments about one term</td><td><label class="sr" for="v1c3">Decision for row 4</label><select id="v1c3" data-ans="Ask the SME"><option value="">Choose…</option><option>Revise now</option><option>Watch next term</option><option>Ask the SME</option></select></td><td class="why" data-why="Examples should come from the faculty partner’s field.">—</td></tr><tr><td>Drag-and-drop on phones</td><td><label class="sr" for="v1c4">Decision for row 5</label><select id="v1c4" data-ans="Revise now"><option value="">Choose…</option><option>Revise now</option><option>Watch next term</option><option>Ask the SME</option></select></td><td class="why" data-why="Accessibility barrier; same scoring, new interaction.">—</td></tr><tr><td>Lesson 2 completion</td><td><label class="sr" for="v1c5">Decision for row 6</label><select id="v1c5" data-ans="Watch next term"><option value="">Choose…</option><option>Revise now</option><option>Watch next term</option><option>Ask the SME</option></select></td><td class="why" data-why="Try the nudge first and see if it closes the gap.">—</td></tr></table></div>
+<p><button class="btn checkChoices">Check my calls</button></p><p class="result" aria-live="polite"></p></section><section id="v2" hidden><div class="after"><h2>Note to the faculty partner</h2>
+<p>Lessons 1 and 2 are working: 84% of learners reach mastery by the second try. Three things to look at together, about 30 minutes:</p>
+<ol><li><b>Practice item 2</b> is missed by 62% of learners on the first try. Is it testing what you intended?</li>
+<li><b>“Actionable feedback”</b> comes up in 19 comments. Could you give me two examples from your own courses, one actionable and one not?</li>
+<li>I’m replacing a drag-and-drop item that fails on phones and adding one practice item to Lesson 2. I’ll send both for your review before they go live.</li></ol></div></section>
+  </div>
+  <div class="card">
+    <h2>About this sample</h2>
+    <p>Built by Keith Pace for the Learning Experience Designer application, as the next step after <a href="../sme-build-kit/">the SME build kit</a>. Everything in it is invented for illustration. The method is the one I use after any launch: read the data for design problems first, then bring the faculty partner the questions only they can answer.</p><p><a href="../Keith-Pace-Resume.pdf">Résumé (PDF)</a> · <a href="https://keithpace.com">Portfolio</a></p>
+  </div>
+</main>
+<footer>Sample work by Keith Pace · keithpace@me.com</footer>
+<script>
+const ISSUES=[{"t": "One practice item missed far more than the others", "tag": "Item quality", "why": "62% first-try misses on one item usually means the item, not the learners.", "fix": "Read the distractors with the SME; rewrite the stem."}, {"t": "Mastery pass rate", "ok": true, "why": "84% by the second attempt is in the healthy range for a competency check."}, {"t": "Learn page skimmed", "tag": "Engagement", "why": "Under two minutes on a seven-minute page means most learners skipped it.", "fix": "Break it into two short steps with a check between."}, {"t": "Too many mastery attempts in Lesson 2", "tag": "Alignment", "why": "Practice isn\u2019t preparing learners for the check.", "fix": "Add one practice item that matches the hardest check criterion."}, {"t": "Captions and transcripts", "ok": true, "why": "Well used; keep them on every video."}, {"t": "Learners confused about the key term", "tag": "Clarity", "why": "Nineteen comments name the same gap.", "fix": "Add two short examples: actionable and not actionable."}, {"t": "Drag-and-drop fails on phones", "tag": "Mobile / accessibility", "why": "A 27% abandonment on phones is a design barrier, not a motivation issue.", "fix": "Swap for tap-to-select with the same scoring."}, {"t": "Lesson 2 drop-off", "tag": "Retention", "why": "Completion falls 22 points between lessons.", "fix": "Nudge at day 3; link Lesson 2 from Lesson 1\u2019s success screen."}];
+const TOTAL=6;
+const DONE_MSG="Open <b>Revision calls</b> to decide what to change.";
+
+const found=new Set();
+const notes=document.getElementById('notes'),count=document.getElementById('count'),hint=document.getElementById('hint');
+document.querySelectorAll('.spot').forEach(b=>{
+  const i=+b.dataset.i;
+  b.setAttribute('aria-label','Check item '+(i+1));
+  b.addEventListener('click',()=>{if(found.has(i))return;found.add(i);
+    const it=ISSUES[i];hint.hidden=true;
+    const d=document.createElement('div');
+    if(it.ok){b.classList.add('clean');d.className='note good';d.innerHTML='<span class="tag">Already fixed</span><br><b>'+it.t+'</b><br>'+it.why;}
+    else{b.classList.add('found');d.className='note';d.innerHTML='<span class="tag">'+it.tag+'</span><br><b>'+it.t+'</b><br>'+it.why+'<br><i>Fix:</i> '+it.fix;}
+    notes.prepend(d);
+    const n=[...found].filter(k=>!ISSUES[k].ok).length;count.textContent=n;
+    if(n===TOTAL&&!document.getElementById('done')){const e=document.createElement('p');e.id='done';e.innerHTML='<b>All '+TOTAL+' found.</b> '+DONE_MSG;notes.prepend(e);}
+  });
+});
+const tabIds=[...document.querySelectorAll('.tabs button')].map(b=>b.id);
+tabIds.forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+  tabIds.forEach(b=>{const el=document.getElementById(b);el.setAttribute('aria-pressed',b===id);document.getElementById(el.dataset.view).hidden=b!==id;});
+  document.getElementById('progressLine').hidden=id!==tabIds[0];
+}));
+
+
+document.querySelectorAll('.checkChoices').forEach(btn=>btn.addEventListener('click',()=>{
+  const sec=btn.closest('section');let right=0,n=0;
+  sec.querySelectorAll('select[data-ans]').forEach(s=>{n++;const td=s.closest('tr').querySelector('.why');const ok=s.value===s.dataset.ans;if(ok)right++;
+    td.innerHTML='<span class="pill '+(ok?'ok':'warn')+'">'+s.dataset.ans+'</span> '+td.dataset.why;});
+  sec.querySelector('.result').innerHTML='<b>'+right+' of '+n+'</b> match my calls. Where we differ is usually worth a short conversation.';
+}));
+document.querySelectorAll('.pchk').forEach(c=>c.addEventListener('change',()=>{
+  const all=document.querySelectorAll('.pchk'),n=[...all].filter(x=>x.checked).length;
+  const d=document.getElementById('pdone'),b=document.getElementById('pbar');if(d)d.textContent=n;if(b)b.style.width=(100*n/all.length)+'%';
+}));
+
+</script>
+</body>
+</html>
